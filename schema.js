@@ -1,12 +1,14 @@
 const Joi = require("joi");
 
 module.exports.listingSchema = Joi.object({
-    Listing : Joi.object({
-        title : Joi.string().required(),
-        description : Joi.string().required(),
-        location : Joi.string().required(),
-        country : Joi.string().required(),
-        price : Joi.number().required().min(0),
-        title : Joi.string().allow("", null),
+    listing: Joi.object({
+        title: Joi.string().required(),
+        description: Joi.string().required(),
+        location: Joi.string().required(),
+        country: Joi.string().required(),
+        price: Joi.number().required().min(0),
+        image: Joi.object({
+            url: Joi.string().allow("", null),
+        }).allow("", null),
     }).required(),
 });
